@@ -27,10 +27,14 @@ The two packages are designed to run side by side. wagtail-seo-tools does not de
 
 A test page model combines `RobotsMixin` with `SeoMixin` of wagtail-seo 3.2.0. The test checks that both field sets appear in the editor, that the page saves, that the head contains one canonical link from wagtail-seo and one robots tag from this package, and that a noindex page leaves the sitemap.
 
+## Demo
+
+The demo site [ubertext.de](https://ubertext.de) shows each feature on its own page.
+
 ## Compatibility
 
 - Python 3.10 or newer
-- Wagtail 7.0 up to, but not including, 9.0 (`wagtail>=7.0,<9`)
+- Wagtail 7.0 up to 8.1
 
 The test suite (148 tests) passes in three environments:
 
@@ -299,10 +303,6 @@ python -m pytest
 ```
 
 The `compat` extra installs wagtail-seo for the compatibility test. Without it, those tests are skipped.
-
-## Demo
-
-A demo site named "Wagtail SEO Tools" shows each feature on its own page. It will run on ubertext.de.
 
 ## License
 
