@@ -94,6 +94,8 @@ Both features come from `RobotsMixin`.
 
 Editors then find the checkboxes noindex and nofollow in the Promote tab of the page.
 
+<img src="https://raw.githubusercontent.com/zielniok/wagtail-seo-tools/main/docs/editor-robots-checkboxes.webp" alt="Promote tab with the checkboxes Noindex and Nofollow" width="600">
+
 | Setting | Meta tag | `sitemap.xml` |
 | --- | --- | --- |
 | neither | none | listed |
@@ -152,6 +154,8 @@ The robots.txt of each site is a site setting that editors maintain in the Wagta
 
 3. Editors open Settings and robots.txt. The setting has two fields: the rules (the lines of the file) and a switch for the Sitemap line.
 
+<img src="https://raw.githubusercontent.com/zielniok/wagtail-seo-tools/main/docs/settings-robots-txt.webp" alt="robots.txt setting in the Wagtail admin with the rules and the sitemap switch" width="600">
+
 A site that has no saved setting serves `User-agent: *` and `Disallow: /admin/` plus the Sitemap line. The Sitemap line is `Sitemap: <root url of the site>/sitemap.xml`, so every site names its own hostname.
 
 Limits:
@@ -179,6 +183,8 @@ Limits:
    ```
 
 3. Editors open Settings and llms.txt. The setting has two fields: the text for the top of the file and a switch for the page list.
+
+<img src="https://raw.githubusercontent.com/zielniok/wagtail-seo-tools/main/docs/settings-llms-txt.webp" alt="llms.txt setting in the Wagtail admin with the text and the page list switch" width="600">
 
 A site without a saved setting serves its name (or the title of its start page), the search description of the start page and the page list:
 
@@ -226,6 +232,8 @@ Limits:
 ### Link attributes
 
 Editors set `sponsored`, `ugc` and `nofollow` for single links. The External link dialog of the rich text editor shows a checkbox for each value. Installing the app is all it takes: no mixin, no migration and no template filter.
+
+<img src="https://raw.githubusercontent.com/zielniok/wagtail-seo-tools/main/docs/editor-link-relationship.webp" alt="External link dialog with the checkboxes Sponsored, User generated content and Nofollow" width="600">
 
 The editor keeps nothing but the URL of a link, so the choice is stored as a marker at the end of that URL, for example `https://example.com/#rel=sponsored`. When the rich text is rendered (the `richtext` filter or a `RichTextBlock`), the marker leaves the URL and becomes the attribute:
 
