@@ -1,0 +1,58 @@
+[build-system]
+# setuptools turns the folder into an installable package (wheel / sdist).
+# Version 77 or newer is needed for the SPDX license expression below.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wagtail-seo-tools"
+description = "SEO tools for Wagtail: per-page robots control, sitemap and search filtering, robots.txt, llms.txt, breadcrumb structured data, link attributes and heading anchors."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Markus Zielniok" }]
+keywords = ["wagtail", "django", "seo", "robots", "sitemap", "json-ld", "llms-txt"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Wagtail",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = ["wagtail>=7.0,<9"]
+# The version lives in one place: wagtail_seo_tools/__init__.py.
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/zielniok/wagtail-seo-tools"
+Issues = "https://github.com/zielniok/wagtail-seo-tools/issues"
+
+[project.optional-dependencies]
+# Install with: pip install -e ".[test]"
+test = ["pytest>=8", "pytest-django>=4.9"]
+# Adds the compatibility test with wagtail-seo. Without it, those tests are left out.
+compat = ["wagtail-seo>=3.2"]
+
+[tool.setuptools.dynamic]
+version = { attr = "wagtail_seo_tools.__version__" }
+
+[tool.pytest.ini_options]
+# pytest-django reads the settings module from here.
+DJANGO_SETTINGS_MODULE = "tests.settings"
+# Puts the repository root on sys.path so that "tests.settings" can be imported.
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+# "src layout": the importable package sits in src/, so tests always run
+# against the installed package and not against the working directory.
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Files other than Python modules that a wheel must contain.
+wagtail_seo_tools = ["static/wagtail_seo_tools/*.css"]
