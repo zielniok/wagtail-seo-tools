@@ -1,0 +1,3 @@
+# Extra files of the source distribution. The wheel is not affected.
+include CHANGELOG.md
+recursive-include tests *.py

@@ -2,7 +2,7 @@
 
 SEO tools for Wagtail: per-page robots control, sitemap and search filtering, robots.txt, llms.txt, breadcrumb structured data, link attributes and heading anchors.
 
-> **Status: pre-alpha.** All features below are built and tested. The package is not released yet.
+> **Status: alpha.** All features below are built and tested. The [changelog](https://github.com/zielniok/wagtail-seo-tools/blob/main/CHANGELOG.md) lists what each release contains.
 
 ## Features
 
@@ -48,12 +48,8 @@ Wagtail 8.0 and the versions between the tested ones are not tested.
 
 ## Installation
 
-The package is not on PyPI yet. To work on it, clone the repository and install it in editable mode:
-
 ```
-git clone https://github.com/zielniok/wagtail-seo-tools.git
-cd wagtail-seo-tools
-pip install -e .
+pip install wagtail-seo-tools
 ```
 
 Then add `"wagtail_seo_tools"` to `INSTALLED_APPS` in your Wagtail settings and run `python manage.py migrate`. The package has migrations for the robots.txt and llms.txt settings.
@@ -298,6 +294,8 @@ Limits:
 The tests run with pytest and pytest-django. The test settings are in `tests/settings.py`.
 
 ```
+git clone https://github.com/zielniok/wagtail-seo-tools.git
+cd wagtail-seo-tools
 pip install -e ".[test,compat]"
 python -m pytest
 ```
@@ -306,4 +304,4 @@ The `compat` extra installs wagtail-seo for the compatibility test. Without it, 
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/zielniok/wagtail-seo-tools/blob/main/LICENSE.md).

@@ -1,0 +1,72 @@
+# Tests every push and pull request. A tag such as v0.1.0 also publishes to PyPI.
+# PyPI trusts this file by name (trusted publishing), so no token is stored.
+name: Tests and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Wagtail ${{ matrix.wagtail }}, Django ${{ matrix.django }}, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            wagtail: "7.0"
+            django: "5.1"
+          - python: "3.10"
+            wagtail: "7.3"
+            django: "5.2"
+          - python: "3.13"
+            wagtail: "8.1"
+            django: "6.1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install "wagtail==${{ matrix.wagtail }}.*" "django==${{ matrix.django }}.*" -e ".[test,compat]"
+      - run: python -m pytest
+
+  build:
+    name: Build the package
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Check that the tag matches the package version
+        if: github.ref_type == 'tag'
+        run: test -f "dist/wagtail_seo_tools-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

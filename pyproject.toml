@@ -14,10 +14,14 @@ license-files = ["LICENSE.md"]
 authors = [{ name = "Markus Zielniok" }]
 keywords = ["wagtail", "django", "seo", "robots", "sitemap", "json-ld", "llms-txt"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Framework :: Django",
+    "Framework :: Django :: 5.1",
     "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.1",
     "Framework :: Wagtail",
+    "Framework :: Wagtail :: 7",
+    "Framework :: Wagtail :: 8",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -29,7 +33,9 @@ dependencies = ["wagtail>=7.0,<9"]
 dynamic = ["version"]
 
 [project.urls]
+Demo = "https://ubertext.de"
 Repository = "https://github.com/zielniok/wagtail-seo-tools"
+Changelog = "https://github.com/zielniok/wagtail-seo-tools/blob/main/CHANGELOG.md"
 Issues = "https://github.com/zielniok/wagtail-seo-tools/issues"
 
 [project.optional-dependencies]
