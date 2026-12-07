@@ -14,7 +14,7 @@ from wagtail_seo_tools.links import add_rel_marker, split_rel_marker
 REL_CHOICES = [
     ("sponsored", _("Sponsored: paid link or affiliate link")),
     ("ugc", _("User generated content: link written by a visitor")),
-    ("nofollow", _("Nofollow: link the site does not vouch for")),
+    ("nofollow", _("Nofollow: other link not meant as a recommendation")),
 ]
 
 
