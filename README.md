@@ -2,6 +2,10 @@
 
 SEO tools for Wagtail: per-page robots control, sitemap and search filtering, robots.txt, llms.txt, breadcrumb structured data, link attributes and heading anchors.
 
+**Live demo: [ubertext.de](https://ubertext.de)** shows each feature on its own page.
+
+<a href="https://ubertext.de"><img src="https://raw.githubusercontent.com/zielniok/wagtail-seo-tools/main/docs/demo-page.webp" alt="Start page of the demo site ubertext.de" width="600"></a>
+
 > **Status: alpha.** All features below are built and tested. The [changelog](https://github.com/zielniok/wagtail-seo-tools/blob/main/CHANGELOG.md) lists what each release contains.
 
 ## Features
@@ -26,10 +30,6 @@ Wagtail 8.1 shows the meta title and description with their lengths in the conte
 The two packages are designed to run side by side. wagtail-seo-tools does not depend on wagtail-seo, and its field names carry the prefix `robots_`, so they do not overlap with the fields of wagtail-seo.
 
 A test page model combines `RobotsMixin` with `SeoMixin` of wagtail-seo 3.2.0. The test checks that both field sets appear in the editor, that the page saves, that the head contains one canonical link from wagtail-seo and one robots tag from this package, and that a noindex page leaves the sitemap.
-
-## Demo
-
-The demo site [ubertext.de](https://ubertext.de) shows each feature on its own page.
 
 ## Compatibility
 
